@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Система управления проектами</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+<header class="site-header">
+    <img src="images/logo.png"
+         alt="Логотип системы управления проектами"
+         width="100">
+
+    <h1>Система управления проектами</h1>
+    <p>Планирование, распределение и контроль выполнения работ</p>
+</header>
+
+<nav class="main-nav">
+    <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="projects.html">Проекты</a></li>
+        <li><a href="tasks.html">Задачи</a></li>
+        <li><a href="users.html">Исполнители</a></li>
+    </ul>
+</nav>
+
+<main id="main-content">
+
+    <div class="page-content">
+
+        <article class="main-article">
+
+            <section class="card">
+                <h2>О системе</h2>
+                <p>
+                    Веб-приложение предназначено для ведения проектов,
+                    управления задачами, назначения исполнителей
+                    и контроля сроков выполнения работ.
+                </p>
+            </section>
+
+            <section class="card">
+                <h2>Управление проектами</h2>
+                <p>
+                    Пользователь может создавать проекты, указывать
+                    их цели, сроки реализации, текущий статус
+                    и состав рабочей команды.
+                </p>
+
+                <form class="project-form">
+                    <h3>Создание нового проекта</h3>
+
+                    <div class="form-group">
+                        <label for="project-name">Название проекта</label>
+                        <input type="text" id="project-name"
+                               name="project-name"
+                               placeholder="Введите название проекта"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="project-description">Описание проекта</label>
+                        <textarea id="project-description"
+                                  name="project-description"
+                                  rows="4"
+                                  placeholder="Введите описание проекта"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="project-client">Контрагент</label>
+                        <input type="text" id="project-client"
+                               name="project-client"
+                               placeholder="Название организации">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="project-deadline">Срок завершения</label>
+                        <input type="date" id="project-deadline"
+                               name="project-deadline">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="project-status">Статус проекта</label>
+                        <select id="project-status" name="project-status">
+                            <option>Новый</option>
+                            <option>Активен</option>
+                            <option>Приостановлен</option>
+                            <option>Завершён</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit">Создать проект</button>
+                        <button type="reset" class="reset-button">Очистить</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="card">
+                <h2>Управление задачами</h2>
+                <p>
+                    Для каждого проекта можно создавать задачи,
+                    назначать исполнителей, устанавливать приоритеты
+                    и сроки выполнения.
+                </p>
+
+                <form class="task-form">
+                    <h3>Добавление новой задачи</h3>
+
+                    <div class="form-group">
+                        <label for="task-name">Название задачи</label>
+                        <input type="text" id="task-name"
+                               name="task-name"
+                               placeholder="Введите название задачи"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-description">Описание задачи</label>
+                        <textarea id="task-description"
+                                  name="task-description"
+                                  rows="4"
+                                  placeholder="Опишите содержание задачи"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-assignee">Исполнитель</label>
+                        <select id="task-assignee" name="task-assignee" required>
+                            <option value="petrov">Петров П.П.</option>
+                            <option value="ivanov">Иванов И.И.</option>
+                            <option value="sidorov">Сидоров С.С.</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-priority">Приоритет</label>
+                        <select id="task-priority" name="task-priority" required>
+                            <option value="low">Низкий</option>
+                            <option value="medium">Средний</option>
+                            <option value="high">Высокий</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-deadline">Срок выполнения</label>
+                        <input type="date" id="task-deadline"
+                               name="task-deadline" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-status">Статус</label>
+                        <select id="task-status" name="task-status" required>
+                            <option value="new">Новая</option>
+                            <option value="in-progress">В работе</option>
+                            <option value="completed">Завершена</option>
+                            <option value="paused">Приостановлена</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit">Сохранить задачу</button>
+                        <button type="reset" class="reset-button">Очистить</button>
+                    </div>
+                </form>
+
+                <div class="task-card">
+                    <h3>Разработка формы авторизации</h3>
+                    <p>Исполнитель: Петров П.П.</p>
+                    <p>
+                        Статус:
+                        <span class="status-active">В работе</span>
+                    </p>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Контроль результатов</h2>
+                <p>
+                    Система позволяет отслеживать состояние задач,
+                    контролировать соблюдение сроков и анализировать
+                    общую готовность проекта.
+                </p>
+            </section>
+
+            <section class="card">
+                <h2>Функции системы</h2>
+                <ul>
+                    <li>Создание проектов</li>
+                    <li>Добавление задач</li>
+                    <li>Назначение исполнителей</li>
+                    <li>Изменение статусов задач</li>
+                    <li>Формирование отчётов</li>
+                </ul>
+            </section>
+
+            <footer class="article-footer">
+                <p>Дата обновления информации: 4 августа 2026 года.</p>
+            </footer>
+
+        </article>
+
+        <aside class="sidebar">
+            <div class="card">
+                <h2>Уведомления</h2>
+                <div class="notification">
+                    Две задачи требуют проверки.
+                </div>
+                <div class="notification warning">
+                    Срок выполнения одной задачи истекает сегодня.
+                </div>
+                <div class="notification">
+                    Добавлена новая задача, требующая согласования.
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+</main>
+
+<footer class="site-footer">
+    <p>&copy; 2026 Система управления проектами</p>
+</footer>
+
+</body>
+</html>
