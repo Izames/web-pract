@@ -36,6 +36,13 @@
         <main class="content">
           <h2>Текущие проекты</h2>
 
+          <section class="summary">
+            <h3>Сводка</h3>
+            <p>Всего проектов: <span id="total-count">—</span></p>
+            <p>В работе: <span id="active-count">—</span></p>
+            <p>Общая готовность: <span id="progress">—</span></p>
+          </section>
+
           <div class="projects-grid">
             <div class="project-card">
               <span class="badge badge-active">Активен</span>
@@ -81,6 +88,7 @@
       </footer>
     </div>
 
+    <!-- Модальное окно «Создание проекта» (практическое задание 15) -->
     <div class="modal" id="create-project">
       <a class="modal-overlay" href="#close" aria-label="Закрыть окно"></a>
       <div
@@ -138,5 +146,8 @@
         </form>
       </div>
     </div>
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
   </body>
 </html>
