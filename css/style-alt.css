@@ -1,3 +1,5 @@
+/* Второй вариант интерфейса (практическое задание 16).
+   Общий стиль для index-alt.html, projects-alt.html, project-card-alt.html */
 * {
   box-sizing: border-box;
 }
@@ -15,7 +17,6 @@ body {
   margin: 0 auto;
   background: #f5f6f8;
 }
-
 
 .page-header {
   background: #2563eb;
@@ -61,7 +62,7 @@ body {
   align-items: flex-start;
 }
 .sidebar {
-  flex: 0 0 260px; 
+  flex: 0 0 260px;
   background: #dbeafe;
   padding: 15px;
 }
@@ -79,7 +80,6 @@ body {
 .content h2 {
   margin-top: 16px;
 }
-
 
 .project-card,
 .info-block {
@@ -121,12 +121,13 @@ body {
   gap: 20px;
 }
 .projects-grid .project-card {
-  margin-bottom: 0; 
+  margin-bottom: 0;
 }
 .projects-grid .project-card h3 {
-  padding-right: 90px; 
+  padding-right: 90px;
 }
 
+/* Практическое задание 15: значок статуса в правом верхнем углу карточки */
 .badge {
   position: absolute;
   top: 8px;
@@ -168,6 +169,10 @@ body {
   background: #4b5563;
 }
 
+/* Практическое задание 15: модальное окно «Создание проекта».
+   Открывается переходом на #create-project (псевдокласс :target), закрывается ссылкой #close.
+   Подложка (fixed, z-index 100) закрывает всё окно браузера,
+   окно (fixed, z-index 101) расположено над ней. */
 .modal {
   display: none;
 }
@@ -222,9 +227,10 @@ body {
   margin-top: 20px;
 }
 
+/* Самостоятельная работа 5: трёхколоночная карточка проекта */
 .project-layout {
   display: flex;
-  flex-wrap: wrap; 
+  flex-wrap: wrap; /* при нехватке места колонки переносятся на следующую строку */
   gap: 20px;
   align-items: flex-start;
   padding: 20px;
@@ -244,11 +250,11 @@ body {
 
 .page-content {
   display: flex;
-  flex-wrap: wrap; 
+  flex-wrap: wrap; /* когда места мало, основная область переносится под боковую колонку */
   align-items: flex-start;
 }
 .content {
-  flex: 1 1 400px; 
+  flex: 1 1 400px; /* занимает остальное место, но не уже 400px, иначе переносится вниз */
   min-width: 0;
   padding: 20px;
 }
@@ -263,7 +269,7 @@ body {
 .project-aside {
   flex: 0 0 280px;
   position: sticky;
-  top: calc(var(--nav-height) + 16px); 
+  top: calc(var(--nav-height) + 16px); /* ниже закреплённой навигации */
   background: #ffffff;
   border: 1px solid #d1d5db;
   padding: 15px;
@@ -278,9 +284,57 @@ body {
   margin-bottom: 0;
 }
 
-
 .project-main section {
   scroll-margin-top: calc(var(--nav-height) + 16px);
+}
+
+
+.output-panel {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 24px;
+}
+.output-panel h3 {
+  margin-top: 0;
+}
+#output p {
+  margin: 4px 0;
+}
+
+
+.progress {
+  height: 10px;
+  background: #e5e7eb;
+  border-radius: 5px;
+  margin: 10px 0;
+  overflow: hidden;
+}
+.progress__bar {
+  height: 100%;
+  background: #2563eb;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #ffffff;
+}
+.badge--new {
+  background: #6b7280;
+}
+.badge--in-progress {
+  background: #2563eb;
+}
+.badge--done {
+  background: #16a34a;
+}
+.overdue {
+  color: #dc2626;
+  font-weight: bold;
 }
 
 .page-footer {
