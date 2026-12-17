@@ -30,6 +30,7 @@ if (taskStatus === "new") {
 } else {
   statusLabel = "Статус не определён";
 }
+const taskTitle = "Разработка авторизации";
 let taskLine = taskTitle + " — "
   + "<span class='badge badge--" + taskStatus + "'>" + statusLabel + "</span>";
 
